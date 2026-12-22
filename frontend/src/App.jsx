@@ -12,7 +12,7 @@ import Message from "./components/Message";
 import SummaryCards from "./components/SummaryCards";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
-import { LABELS, MESSAGE_TYPE, MESSAGES, NO_DUE_DATE_SORT_VALUE, THEME } from "./constants/appConstants";
+import { LABELS, MESSAGE_TYPE, MESSAGES, THEME } from "./constants/appConstants";
 import getErrorMessage from "./utils/getErrorMessage";
 import FilterBar from "./components/FilterBar";
 import { DEFAULT_FILTERS, FILTER_ALL, STATUS } from "./constants/taskConstants";
@@ -56,7 +56,8 @@ function App() {
   // accoring to filter find task 
   const filteredTasks = filterTasks(tasks, filters);
   // task due date
-  const getDue = (task) => new Date(task.dueDate || NO_DUE_DATE_SORT_VALUE);
+  const getDue = (task) =>
+    task.dueDate ? new Date(task.dueDate).getTime() : Number.MAX_SAFE_INTEGER;
 
   // sort on ho to earliest date pehle
   const visibleTasks = sortByDue

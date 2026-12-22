@@ -81,6 +81,3 @@ export const THEME = {
     LIGHT: "light",
     DARK: "dark",
 };
-
-// in any task if due date is not set then it will show at the end
-export const NO_DUE_DATE_SORT_VALUE = "9999-12-31";
