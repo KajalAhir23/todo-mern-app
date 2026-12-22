@@ -56,10 +56,11 @@ function App() {
   // accoring to filter find task 
   const filteredTasks = filterTasks(tasks, filters);
   // task due date
+  
   const getDue = (task) =>
-    task.dueDate ? new Date(task.dueDate).getTime() : Number.MAX_SAFE_INTEGER;
+    task.dueDate ? new Date(task.dueDate).getTime() : Number.MAX_SAFE_INTEGER; // if no due date then put it at the end of the list
 
-  // sort on ho to earliest date pehle
+  // if sortByDue is true then sort task according to due date otherwise return filtered task
   const visibleTasks = sortByDue
     ? [...filteredTasks].sort((a, b) => getDue(a) - getDue(b))
     : filteredTasks;
