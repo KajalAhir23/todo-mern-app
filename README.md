@@ -15,6 +15,7 @@ All data comes from a REST API backed by MongoDB. No task data is hard-coded in 
 - Loading indicator, empty state, and success and error messages
 - Basic form validation on the frontend and full validation on the backend
 - Responsive layout for desktop and mobile
+- Dark mode: switch between light and dark theme using the button in the header
 
 ## Tech Stack
 
@@ -251,7 +252,7 @@ All endpoints were tested in Postman with positive and negative cases:
 - **Separate API layer on the frontend**: components never call Axios directly. They use functions from `src/api`.
 - **Derived data**: summary counts and filtered tasks are calculated from the task list instead of stored in extra state, so they never go out of sync.
 - **PUT and PATCH**: PUT updates the whole task from the edit form, and PATCH changes only the status for the Mark Complete / Mark Pending button.
-
+- **Dark mode with CSS variables**: all colors are defined once as CSS variables. Dark mode only switches a `data-theme` attribute on the page, which swaps the variable values, so no component needed separate dark styles.
 ## Author
 
 Kajal Bhatiya
