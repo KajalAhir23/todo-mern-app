@@ -5,7 +5,7 @@ import {
   STATUSES,
 } from "../constants/taskConstants";
 
-function FilterBar({ filters, onChange, onClear, hasActiveFilters }) {
+function FilterBar({ filters, onChange, onClear, hasActiveFilters, sortByDue, onSortToggle }) {
   // if any input changes, update the corresponding key
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,6 +48,7 @@ function FilterBar({ filters, onChange, onClear, hasActiveFilters }) {
           value={filters.priority}
           onChange={handleChange}
         >
+
           <option value={FILTER_ALL}>{FILTER_ALL}</option>
           {PRIORITIES.map((p) => (
             <option key={p} value={p}>
@@ -55,6 +56,10 @@ function FilterBar({ filters, onChange, onClear, hasActiveFilters }) {
             </option>
           ))}
         </select>
+      </label>
+      <label className="filter-check">
+        <input type="checkbox" checked={sortByDue} onChange={onSortToggle} />
+        {FILTER.sortByDue}
       </label>
 
       {hasActiveFilters && (

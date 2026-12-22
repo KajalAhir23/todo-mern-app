@@ -12,7 +12,7 @@ import Message from "./components/Message";
 import SummaryCards from "./components/SummaryCards";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
-import { LABELS, MESSAGE_TYPE, MESSAGES, THEME } from "./constants/appConstants";
+import { LABELS, MESSAGE_TYPE, MESSAGES, NO_DUE_DATE_SORT_VALUE, THEME } from "./constants/appConstants";
 import getErrorMessage from "./utils/getErrorMessage";
 import FilterBar from "./components/FilterBar";
 import { DEFAULT_FILTERS, FILTER_ALL, STATUS } from "./constants/taskConstants";
@@ -31,6 +31,9 @@ function App() {
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
   // dark mode is on or not
   const [isDark, setIsDark] = useState(false);
+
+  // due date sorting is on or not
+  const [sortByDue, setSortByDue] = useState(false);
 
   useEffect(() => {
     const loadTasks = async () => {
@@ -52,6 +55,13 @@ function App() {
 
   // accoring to filter find task 
   const filteredTasks = filterTasks(tasks, filters);
+  // task due date
+  const getDue = (task) => new Date(task.dueDate || NO_DUE_DATE_SORT_VALUE);
+
+  // sort on ho to earliest date pehle
+  const visibleTasks = sortByDue
+    ? [...filteredTasks].sort((a, b) => getDue(a) - getDue(b))
+    : filteredTasks;
 
   const hasActiveFilters =
     filters.search.trim() !== "" ||
@@ -149,9 +159,11 @@ function App() {
             onChange={setFilters}
             onClear={() => setFilters(DEFAULT_FILTERS)}
             hasActiveFilters={hasActiveFilters}
+            sortByDue={sortByDue}
+            onSortToggle={() => setSortByDue(!sortByDue)}
           />
           <TaskList
-            tasks={filteredTasks}
+            tasks={visibleTasks}
             isFiltered={hasActiveFilters}
             onEdit={handleEdit}
             onDelete={handleDelete}
