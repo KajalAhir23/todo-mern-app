@@ -124,7 +124,6 @@ function TaskForm({ task, onSubmit, onCancel }) {
                 value={values.priority}
                 onChange={handleChange}
               >
-                {/* options constants se bante hain */}
                 {PRIORITIES.map((p) => (
                   <option key={p} value={p}>
                     {p}

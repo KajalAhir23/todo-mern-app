@@ -11,7 +11,6 @@ function ConfirmDialog({
       <div
         className="modal"
         role="dialog"
-        aria-modal="true"
         onClick={(e) => e.stopPropagation()}
       >
         <h3>{title}</h3>
