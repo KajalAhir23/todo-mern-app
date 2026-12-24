@@ -7,6 +7,7 @@ import {
   STATUSES,
 } from "../constants/taskConstants";
 import toInputDate from "../utils/toInputDate";
+import getToday from "../utils/getToday";
 
 // starting values
 const getInitialValues = (task) => ({
@@ -24,6 +25,9 @@ function TaskForm({ task, onSubmit, onCancel }) {
   const [submitting, setSubmitting] = useState(false);
 
   const isEdit = Boolean(task);
+  const oldDueDate = toInputDate(task?.dueDate);
+  // aaj ki date
+  const today = getToday();
 
   // if any input changes, update the corresponding key
   const handleChange = (e) => {
@@ -39,8 +43,17 @@ function TaskForm({ task, onSubmit, onCancel }) {
     if (!values.title.trim()) {
       newErrors.title = FORM.titleRequired;
     }
+    if (
+      values.dueDate &&
+      values.dueDate !== oldDueDate &&
+      values.dueDate < today
+    ) {
+      newErrors.dueDate = FORM.dueDatePast;
+    }
     return newErrors;
   };
+
+
 
   const handleSubmit = async (e) => {
     // stop page reload
@@ -102,7 +115,7 @@ function TaskForm({ task, onSubmit, onCancel }) {
             />
           </div>
 
-          <div className="form-group">
+          {/* <div className="form-group">
             <label htmlFor="dueDate">{FORM.dueDateLabel}</label>
             <input
               id="dueDate"
@@ -112,6 +125,20 @@ function TaskForm({ task, onSubmit, onCancel }) {
               value={values.dueDate}
               onChange={handleChange}
             />
+          </div> */}
+
+          <div className="form-group">
+            <label htmlFor="dueDate">{FORM.dueDateLabel}</label>
+            <input
+              id="dueDate"
+              name="dueDate"
+              type="date"
+              className={`form-control ${errors.dueDate ? "form-control-error" : ""}`}
+              value={values.dueDate}
+              onChange={handleChange}
+              min={today}
+            />
+            {errors.dueDate && <p className="form-error">{errors.dueDate}</p>}
           </div>
 
           <div className="form-row">

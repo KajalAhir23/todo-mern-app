@@ -29,7 +29,7 @@ export const updateTaskStatus = async (id, status) => {
 };
 
 // delete a task
-export const deleteTask = async (id) => {
-  const { data } = await api.delete(`/tasks/${id}`);
-  return data.data;
-};
+// export const deleteTask = async (id) => {
+//   const { data } = await api.delete(`/tasks/${id}`);
+//   return data.data;
+// };

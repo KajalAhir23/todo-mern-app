@@ -67,6 +67,7 @@ export const FORM = {
     titleRequired: "Title is required",
     save: "Save",
     saving: "Saving...",
+   dueDatePast: "Due date cannot be in the past",
 };
 // filter bar text
 export const FILTER = {

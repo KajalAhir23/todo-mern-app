@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   createTask,
-  deleteTask,
   getTasks,
   updateTask,
   updateTaskStatus,
 } from "./api/taskApi";
+// import { deleteTask } from "./api/taskApi";
 import ConfirmDialog from "./components/ConfirmDialog";
 import Header from "./components/Header";
 import Message from "./components/Message";
@@ -129,16 +129,23 @@ function App() {
   const handleDelete = (task) => setTaskToDelete(task);
 
   // delete confirm button
-  const confirmDelete = async () => {
-    try {
-      await deleteTask(taskToDelete._id);
-      setTasks((prev) => prev.filter((t) => t._id !== taskToDelete._id));
-      showMessage(MESSAGE_TYPE.SUCCESS, MESSAGES.taskDeleted);
-    } catch (err) {
-      showMessage(MESSAGE_TYPE.ERROR, getErrorMessage(err));
-    } finally {
-      setTaskToDelete(null);
-    }
+  // const confirmDelete = async () => {
+  //   try {
+  //     await deleteTask(taskToDelete._id);
+  //     setTasks((prev) => prev.filter((t) => t._id !== taskToDelete._id));
+  //     showMessage(MESSAGE_TYPE.SUCCESS, MESSAGES.taskDeleted);
+  //   } catch (err) {
+  //     showMessage(MESSAGE_TYPE.ERROR, getErrorMessage(err));
+  //   } finally {
+  //     setTaskToDelete(null);
+  //   }
+  // };
+
+  //delete confirm button without api call from frontend
+  const confirmDelete = () => {
+    setTasks((prev) => prev.filter((t) => t._id !== taskToDelete._id));
+    showMessage(MESSAGE_TYPE.SUCCESS, MESSAGES.taskDeleted);
+    setTaskToDelete(null);
   };
 
   return (

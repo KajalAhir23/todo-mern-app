@@ -28,6 +28,6 @@ router
   .route("/:id")
   .get(validateId, getTaskById)
   .put(validateId, validateTaskBody, updateTask)
-  .delete(validateId, deleteTask);
+  // .delete(validateId, deleteTask);
 
 module.exports = router;

@@ -100,32 +100,33 @@ const updateTaskStatus = async (req, res, next) => {
 };
 
 // DELETE /api/tasks/:id : task delete
-const deleteTask = async (req, res, next) => {
-  try {
-    const task = await Task.findByIdAndDelete(req.params.id);
+// const deleteTask = async (req, res, next) => {
+//   try {
+//     const task = await Task.findByIdAndDelete(req.params.id);
 
-    if (!task) {
-      return res.status(404).json({
-        success: false,
-        message: "Task not found",
-      });
-    }
+//     if (!task) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Task not found",
+//       });
+//     }
 
-    res.status(200).json({
-      success: true,
-      message: "Task deleted successfully",
-      data: task,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
+//     res.status(200).json({
+//       success: true,
+//       message: "Task deleted successfully",
+//       data: task,
+//     });
+//   } catch (error) {
+//     next(error);
+//   }
+// };
+
+// module.exports = {  deleteTask};
 
 module.exports = {
   createTask,
   getTasks,
   getTaskById,
   updateTask,
-  updateTaskStatus,
-  deleteTask,
+  updateTaskStatus
 };
